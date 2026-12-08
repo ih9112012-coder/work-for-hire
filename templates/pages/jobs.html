@@ -1,0 +1,51 @@
+<h1>Open jobs</h1>
+<p>Use the filters to find a job that fits you.</p>
+
+<section>
+    <h2>Search</h2>
+    <form method="get" action="/jobs" class="filters" role="search">
+        <p>
+            <label for="q">Keyword</label>
+            <input type="text" id="q" name="q" value="{{f.q}}" maxlength="60">
+        </p>
+        <p>
+            <label for="cat">Category</label>
+            <select id="cat" name="cat">
+                <option value="">All categories</option>
+                {{#each categories}}<option value="{{id}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}
+            </select>
+        </p>
+        <p>
+            <label for="min">Min pay (EUR)</label>
+            <input type="number" id="min" name="min" min="0" value="{{f.min}}">
+        </p>
+        <p>
+            <label for="max">Max pay (EUR)</label>
+            <input type="number" id="max" name="max" min="0" value="{{f.max}}">
+        </p>
+        <p>
+            <label for="from">From date</label>
+            <input type="date" id="from" name="from" value="{{f.from}}">
+        </p>
+        <p>
+            <label for="to">To date</label>
+            <input type="date" id="to" name="to" value="{{f.to}}">
+        </p>
+        <p>
+            <button type="submit">Search</button>
+            <a class="button outline" href="/jobs">Reset</a>
+        </p>
+    </form>
+</section>
+
+<section>
+    <h2>Results</h2>
+    <p><strong>{{agg.n}}</strong> jobs found. Combined pay: <strong>{{agg.totalText}}</strong>. Average pay: <strong>{{agg.avgText}}</strong>. These numbers are the sum and average of the pay of the jobs that match your filters.</p>
+    {{#if rows}}
+    <div class="card-grid">
+        {{#each rows}}{{> job-card}}{{/each}}
+    </div>
+    {{else}}
+    <p class="empty">No jobs match these filters. Try widening them.</p>
+    {{/if}}
+</section>

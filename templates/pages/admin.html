@@ -1,0 +1,13 @@
+<h1>Jobs waiting for approval ({{rows.length}})</h1>
+<p>Approve a job so workers can see it, or reject it with a short reason.</p>
+
+{{#each rows}}
+<section>
+    <h2><a href="/jobs/{{id}}">{{title}}</a></h2>
+    <p>{{category}} - {{amountText}} - {{work_date}} - posted by {{poster}}</p>
+    <p>{{excerpt}}</p>
+    {{> moderate}}
+</section>
+{{else}}
+<p class="empty">Nothing to review.</p>
+{{/each}}

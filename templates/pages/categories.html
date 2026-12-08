@@ -1,0 +1,46 @@
+<h1>Categories</h1>
+{{#if err}}<p class="message error" role="alert">{{err}}</p>{{/if}}
+
+<section>
+    <h2>Add a category</h2>
+    <form method="post" action="/admin/categories">
+        {{{csrf}}}
+        <p>
+            <label for="name">New category name</label>
+            <input type="text" id="name" name="name" required maxlength="40">
+        </p>
+        <button type="submit">Add category</button>
+    </form>
+</section>
+
+<section>
+    <h2>All categories</h2>
+    <table>
+        <caption>Categories and how many jobs use them</caption>
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Jobs</th>
+                <th scope="col">Rename</th>
+                <th scope="col">Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each rows}}
+            <tr>
+                <td>{{name}}</td>
+                <td>{{n}}</td>
+                <td>
+                    <form method="post" action="/admin/categories/{{id}}/edit" class="table-form">
+                        {{{csrf}}}
+                        <label for="n{{id}}">New name for {{name}}</label>
+                        <input type="text" id="n{{id}}" name="name" maxlength="40" required>
+                        <button type="submit">Save</button>
+                    </form>
+                </td>
+                <td>{{#if inUse}}In use, cannot delete{{else}}<a class="button danger" href="/admin/categories/{{id}}/delete">Delete</a>{{/if}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</section>

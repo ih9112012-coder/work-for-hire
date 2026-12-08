@@ -1,0 +1,7 @@
+<h1>Delete this job?</h1>
+<p>You are about to delete <strong>{{j.title}}</strong>. Its photos and all applications will be removed too. This cannot be undone.</p>
+<form method="post" action="/jobs/{{j.id}}/delete">
+    {{{csrf}}}
+    <button type="submit" class="danger">Yes, delete permanently</button>
+    <a class="button outline" href="/jobs/{{j.id}}">No, keep it</a>
+</form>

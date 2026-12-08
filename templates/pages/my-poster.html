@@ -1,0 +1,14 @@
+<h1>My jobs</h1>
+<p>Paid out for completed jobs: <strong>{{spentText}}</strong></p>
+<p><a class="button" href="/jobs/new">Post a job</a></p>
+
+<section>
+    <h2>Your posts</h2>
+    {{#if rows}}
+    <div class="card-grid">
+        {{#each rows}}{{> job-card}}{{/each}}
+    </div>
+    {{else}}
+    <p class="empty">You have not posted anything yet.</p>
+    {{/if}}
+</section>

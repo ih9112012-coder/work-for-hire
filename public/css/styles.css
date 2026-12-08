@@ -1,0 +1,348 @@
+:root {
+    --dark: #26363d;
+    --teal: #086e70;
+    --light: #eef4f5;
+    --line: #c7d7da;
+    --text: #243339;
+    --box: #ffffff;
+    --card: #f7fbfb;
+    --soft: #d7edef;
+    --heading: #26363d;
+    --link: #075f68;
+    --error: #b00020;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--light);
+}
+
+header {
+    background-color: var(--dark);
+    color: white;
+    padding: 20px;
+}
+
+.site-name {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin: 0 0 12px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+nav a, nav button {
+    color: white;
+    background: none;
+    text-decoration: none;
+    font: inherit;
+    padding: 8px 12px;
+    border: 1px solid #b7d3d6;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+nav a:hover, nav a[aria-current="page"], nav button:hover {
+    color: #26363d;
+    background-color: #d7edef;
+}
+
+nav form {
+    display: inline;
+    max-width: none;
+}
+
+.user-name {
+    padding: 8px 12px;
+}
+
+main {
+    width: 92%;
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 24px;
+    background-color: var(--box);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+h1, h2, h3 {
+    color: var(--heading);
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 1.9rem;
+}
+
+h2 {
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 5px;
+}
+
+section {
+    margin-top: 26px;
+}
+
+a {
+    color: var(--link);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #c65b00;
+    outline-offset: 3px;
+}
+
+ul, ol {
+    padding-left: 24px;
+}
+
+li {
+    margin-bottom: 7px;
+}
+
+
+.card-grid, .gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.card, figure {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-color: var(--card);
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+figure {
+    margin: 0;
+}
+
+figcaption {
+    font-size: 0.95rem;
+    margin-top: 8px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+th, td {
+    border: 1px solid #7d989c;
+    padding: 9px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background-color: var(--soft);
+}
+
+form {
+    max-width: 550px;
+}
+
+form p > label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 9px;
+    font: inherit;
+    color: var(--text);
+    background-color: var(--box);
+    border: 1px solid #7d989c;
+    border-radius: 4px;
+}
+
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+    border: 2px solid var(--error);
+}
+
+small {
+    display: block;
+}
+
+.error {
+    color: var(--error);
+    font-weight: bold;
+}
+
+fieldset {
+    margin: 16px 0;
+    padding: 12px;
+    border: 1px solid #7d989c;
+}
+
+button, .button {
+    display: inline-block;
+    background-color: var(--teal);
+    color: white;
+    padding: 10px 16px;
+    border: 2px solid var(--teal);
+    border-radius: 5px;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover, .button:hover {
+    background-color: #064f52;
+    color: white;
+}
+
+.outline {
+    background-color: transparent;
+    color: var(--link);
+}
+
+.danger {
+    background-color: #a40000;
+    border-color: #a40000;
+    color: white;
+}
+
+.danger:hover {
+    background-color: #7a0000;
+}
+
+.inline {
+    display: inline;
+}
+
+
+.message {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--teal);
+    border-radius: 4px;
+    background-color: var(--card);
+}
+
+.message.error {
+    border-left-color: var(--error);
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px solid var(--teal);
+    border-radius: 12px;
+    font-size: 0.9rem;
+}
+
+.status-rejected {
+    border-color: var(--error);
+    color: var(--error);
+}
+
+.price {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.empty {
+    padding: 24px;
+    text-align: center;
+    border: 2px dashed var(--line);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+form.filters {
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0 12px;
+    align-items: end;
+}
+
+.table-form {
+    max-width: none;
+}
+
+.table-form input {
+    width: 12em;
+}
+
+.skip {
+    position: absolute;
+    left: -999px;
+}
+
+.skip:focus {
+    left: 8px;
+    top: 8px;
+    background-color: white;
+    color: black;
+    padding: 8px;
+}
+
+
+@media (min-width: 700px) {
+    .card-grid, .gallery {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .text-justify {
+        text-align: justify;
+    }
+}
+
+@media print {
+    header, .no-print {
+        display: none;
+    }
+
+    body {
+        background-color: white;
+        color: black;
+    }
+}

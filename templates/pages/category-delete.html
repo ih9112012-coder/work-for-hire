@@ -1,0 +1,7 @@
+<h1>Delete this category?</h1>
+<p>You are about to delete the category <strong>{{k.name}}</strong>.</p>
+<form method="post" action="/admin/categories/{{k.id}}/delete">
+    {{{csrf}}}
+    <button type="submit" class="danger">Yes, delete</button>
+    <a class="button outline" href="/admin/categories">No, keep it</a>
+</form>

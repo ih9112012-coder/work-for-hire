@@ -1,0 +1,9 @@
+{
+  "name": "work-for-hire",
+  "version": "1.0.0",
+  "description": "Work for Hire - one-time odd jobs marketplace (PW2 2026)",
+  "main": "server.js",
+  "scripts": { "start": "node --no-warnings server.js", "test": "node --no-warnings tests/smoke.js" },
+  "engines": { "node": ">=22.13" },
+  "license": "UNLICENSED"
+}

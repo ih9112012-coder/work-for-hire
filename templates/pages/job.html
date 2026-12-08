@@ -1,0 +1,108 @@
+<h1>{{j.title}}</h1>
+<p><span class="badge status-{{j.status}}">{{j.statusLabel}}</span></p>
+{{#if showNote}}<p class="message error">Admin note: {{j.admin_note}}</p>{{/if}}
+<p class="price">{{j.amountText}} <small>one-time payment</small></p>
+
+<section>
+    <h2>Details</h2>
+    <ul>
+        <li><strong>Category:</strong> {{j.category}}</li>
+        <li><strong>Where:</strong> {{j.location}}</li>
+        <li><strong>When:</strong> {{j.work_date}} at {{j.work_time}}</li>
+        <li><strong>Posted by:</strong> {{j.poster}}</li>
+    </ul>
+    <p>{{{descriptionHtml}}}</p>
+</section>
+
+{{#if photos}}
+<section>
+    <h2>Photos</h2>
+    <div class="gallery">
+        {{#each photos}}
+        <figure>
+            <img src="/uploads/{{filename}}" alt="Photo {{n}} for {{j.title}}">
+            <figcaption>Photo {{n}}</figcaption>
+        </figure>
+        {{/each}}
+    </div>
+</section>
+{{/if}}
+
+{{#if mine}}
+<section>
+    <h2>Your application</h2>
+    <p>Status: <strong>{{mine.status}}</strong></p>
+    {{#if mineAccepted}}
+    <p class="message">You got this job. Contact {{j.poster}}: {{j.poster_email}} {{j.poster_phone}}</p>
+    {{/if}}
+    {{#if minePending}}
+    <form method="post" action="/jobs/{{j.id}}/withdraw">
+        {{{csrf}}}
+        <button type="submit" class="danger">Withdraw application</button>
+    </form>
+    {{/if}}
+</section>
+{{/if}}
+
+{{#if canApply}}
+<section>
+    <h2>Opt in to this job</h2>
+    <form method="post" action="/jobs/{{j.id}}/apply">
+        {{{csrf}}}
+        <p>
+            <label for="message">Message to the poster (optional)</label>
+            <textarea id="message" name="message" rows="3" maxlength="500"></textarea>
+        </p>
+        <button type="submit">Opt in</button>
+    </form>
+</section>
+{{/if}}
+
+{{#each moderation}}
+<section class="no-print">
+    <h2>Admin decision</h2>
+    {{> moderate}}
+</section>
+{{/each}}
+
+{{#if isOwner}}
+<section class="no-print">
+    <h2>Manage this job</h2>
+    <div>
+        {{#if canEdit}}<a class="button outline" href="/jobs/{{j.id}}/edit">Edit</a>{{/if}}
+        {{#if canComplete}}
+        <form method="post" action="/jobs/{{j.id}}/complete" class="inline">{{{csrf}}}<button type="submit">Mark as completed and paid</button></form>
+        {{/if}}
+        <a class="button danger" href="/jobs/{{j.id}}/delete">Delete</a>
+    </div>
+</section>
+
+<section>
+    <h2>Applicants ({{apps.length}})</h2>
+    {{#if apps}}
+    <table>
+        <caption>Workers who opted in to this job</caption>
+        <thead>
+            <tr>
+                <th scope="col">Worker</th>
+                <th scope="col">Message</th>
+                <th scope="col">Status</th>
+                <th scope="col">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each apps}}
+            <tr>
+                <td>{{name}}{{#if showContact}}<br>{{email}} {{phone}}{{/if}}</td>
+                <td>{{msg}}</td>
+                <td>{{status}}</td>
+                <td>{{#if canChoose}}<form method="post" action="/jobs/{{j.id}}/accept/{{id}}">{{{csrf}}}<button type="submit">Choose</button></form>{{/if}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+    {{else}}
+    <p class="empty">No one has opted in yet.</p>
+    {{/if}}
+</section>
+{{/if}}

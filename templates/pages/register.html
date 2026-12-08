@@ -1,0 +1,39 @@
+<h1>Create an account</h1>
+<p>Choose if you want to post jobs or do jobs. Admin accounts cannot be created here.</p>
+
+<form method="post" action="/register" novalidate>
+    {{{csrf}}}
+    <p>
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" value="{{v.name}}" required maxlength="60" autocomplete="name"{{#if errors.name}} aria-invalid="true" aria-describedby="name-error"{{/if}}>
+        {{#if errors.name}}<small id="name-error" class="error">{{errors.name}}</small>{{/if}}
+    </p>
+    <p>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{v.email}}" required autocomplete="email"{{#if errors.email}} aria-invalid="true" aria-describedby="email-error"{{/if}}>
+        {{#if errors.email}}<small id="email-error" class="error">{{errors.email}}</small>{{/if}}
+    </p>
+    <p>
+        <label for="phone">Phone (optional)</label>
+        <input type="tel" id="phone" name="phone" value="{{v.phone}}" maxlength="25" aria-describedby="phone-hint{{#if errors.phone}} phone-error{{/if}}"{{#if errors.phone}} aria-invalid="true"{{/if}}>
+        <small id="phone-hint">Shared only with the matched person after a job is assigned.</small>
+        {{#if errors.phone}}<small id="phone-error" class="error">{{errors.phone}}</small>{{/if}}
+    </p>
+    <p>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="new-password" aria-describedby="password-hint{{#if errors.password}} password-error{{/if}}"{{#if errors.password}} aria-invalid="true"{{/if}}>
+        <small id="password-hint">At least 8 characters, with a letter and a number.</small>
+        {{#if errors.password}}<small id="password-error" class="error">{{errors.password}}</small>{{/if}}
+    </p>
+    <p>
+        <label for="role">I want to</label>
+        <select id="role" name="role">
+            <option value="poster"{{#if rolePoster}} selected{{/if}}>Get work done (post jobs)</option>
+            <option value="worker"{{#if roleWorker}} selected{{/if}}>Do work (apply to jobs)</option>
+        </select>
+        {{#if errors.role}}<small class="error">{{errors.role}}</small>{{/if}}
+    </p>
+    <button type="submit">Register</button>
+</form>
+
+<p>Already registered? <a href="/login">Log in</a></p>

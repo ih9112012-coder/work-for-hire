@@ -1,0 +1,60 @@
+<h1>Platform summary</h1>
+<p>Generated {{generated}} UTC from the current data. Value of completed jobs: <strong>{{doneText}}</strong>.</p>
+<p class="no-print"><button type="button" data-print>Print or save as PDF</button></p>
+
+<section>
+    <h2>Jobs by category</h2>
+    <table>
+        <caption>Number of jobs, total pay and average pay for each category</caption>
+        <thead>
+            <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Jobs</th>
+                <th scope="col">Total pay (EUR)</th>
+                <th scope="col">Average pay (EUR)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each byCat}}
+            <tr><td>{{name}}</td><td>{{n}}</td><td>{{total}}</td><td>{{avg}}</td></tr>
+            {{/each}}
+        </tbody>
+    </table>
+</section>
+
+<section>
+    <h2>Jobs by status</h2>
+    <table>
+        <caption>Number of jobs and total pay for each status</caption>
+        <thead>
+            <tr>
+                <th scope="col">Status</th>
+                <th scope="col">Jobs</th>
+                <th scope="col">Total pay (EUR)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each byStatus}}
+            <tr><td>{{label}}</td><td>{{n}}</td><td>{{total}}</td></tr>
+            {{/each}}
+        </tbody>
+    </table>
+</section>
+
+<section>
+    <h2>Accounts</h2>
+    <table>
+        <caption>Number of users for each role</caption>
+        <thead>
+            <tr>
+                <th scope="col">Role</th>
+                <th scope="col">Users</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each users}}
+            <tr><td>{{role}}</td><td>{{n}}</td></tr>
+            {{/each}}
+        </tbody>
+    </table>
+</section>

@@ -1,0 +1,72 @@
+<h1>{{heading}}</h1>
+<p>{{intro}}</p>
+
+<form method="post" action="{{action}}" enctype="multipart/form-data" novalidate>
+    {{{csrf}}}
+    <p>
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" value="{{v.title}}" required maxlength="100" aria-describedby="title-hint{{#if errors.title}} title-error{{/if}}"{{#if errors.title}} aria-invalid="true"{{/if}}>
+        <small id="title-hint">3 to 100 characters, for example: Assemble a bookshelf</small>
+        {{#if errors.title}}<small id="title-error" class="error">{{errors.title}}</small>{{/if}}
+    </p>
+    <p>
+        <label for="category_id">Category</label>
+        <select id="category_id" name="category_id"{{#if errors.category_id}} aria-invalid="true" aria-describedby="category-error"{{/if}}>
+            <option value="">Choose a category</option>
+            {{#each categories}}<option value="{{id}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}
+        </select>
+        {{#if errors.category_id}}<small id="category-error" class="error">{{errors.category_id}}</small>{{/if}}
+    </p>
+    <p>
+        <label for="description">Details</label>
+        <textarea id="description" name="description" rows="5" required maxlength="2000" aria-describedby="description-hint{{#if errors.description}} description-error{{/if}}"{{#if errors.description}} aria-invalid="true"{{/if}}>{{v.description}}</textarea>
+        <small id="description-hint">10 to 2000 characters. What exactly needs doing? Are tools provided? Are there stairs?</small>
+        {{#if errors.description}}<small id="description-error" class="error">{{errors.description}}</small>{{/if}}
+    </p>
+    <p>
+        <label for="amount">Pay in EUR (one-time)</label>
+        <input type="number" id="amount" name="amount" value="{{v.amount}}" required min="5" max="5000" step="1" aria-describedby="amount-hint{{#if errors.amount}} amount-error{{/if}}"{{#if errors.amount}} aria-invalid="true"{{/if}}>
+        <small id="amount-hint">Whole euros, from 5 to 5000</small>
+        {{#if errors.amount}}<small id="amount-error" class="error">{{errors.amount}}</small>{{/if}}
+    </p>
+    <p>
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location" value="{{v.location}}" required maxlength="120" aria-describedby="location-hint{{#if errors.location}} location-error{{/if}}"{{#if errors.location}} aria-invalid="true"{{/if}}>
+        <small id="location-hint">District or address area</small>
+        {{#if errors.location}}<small id="location-error" class="error">{{errors.location}}</small>{{/if}}
+    </p>
+    <div class="form-row">
+        <p>
+            <label for="work_date">Date</label>
+            <input type="date" id="work_date" name="work_date" value="{{v.work_date}}" required{{#if errors.work_date}} aria-invalid="true" aria-describedby="date-error"{{/if}}>
+            {{#if errors.work_date}}<small id="date-error" class="error">{{errors.work_date}}</small>{{/if}}
+        </p>
+        <p>
+            <label for="work_time">Time</label>
+            <input type="time" id="work_time" name="work_time" value="{{v.work_time}}" required{{#if errors.work_time}} aria-invalid="true" aria-describedby="time-error"{{/if}}>
+            {{#if errors.work_time}}<small id="time-error" class="error">{{errors.work_time}}</small>{{/if}}
+        </p>
+    </div>
+
+    {{#if photos}}
+    <fieldset>
+        <legend>Current photos</legend>
+        {{#each photos}}
+        <p>
+            <img src="/uploads/{{filename}}" alt="Photo of the work" width="200">
+            <button type="submit" class="danger" formaction="/jobs/{{jobId}}/photos/{{id}}/delete" formnovalidate>Remove photo</button>
+        </p>
+        {{/each}}
+    </fieldset>
+    {{/if}}
+
+    <p>
+        <label for="photos">Add photos</label>
+        <input type="file" id="photos" name="photos" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photos-hint">
+        <small id="photos-hint">Up to 3 photos in total. JPG, PNG or WEBP, maximum 2 MB each.</small>
+        {{#if errors.photos}}<small class="error" role="alert">{{errors.photos}}</small>{{/if}}
+    </p>
+
+    <button type="submit">Submit for approval</button>
+    <a class="button outline" href="/my">Cancel</a>
+</form>

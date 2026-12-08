@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{description}}">
+    <meta name="author" content="Work for Hire team">
+    <title>{{title}} | Work for Hire</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <p class="site-name">Work for Hire</p>
+        <nav aria-label="Main navigation">
+            {{#each nav}}<a href="{{href}}"{{#if current}} aria-current="page"{{/if}}>{{label}}</a>
+            {{/each}}
+            {{#if user}}
+            <span class="user-name">{{user.name}} ({{user.role}})</span>
+            <form method="post" action="/logout">{{{csrf}}}<button type="submit">Log out</button></form>
+            {{/if}}
+        </nav>
+    </header>
+
+    <main id="main">
+        {{#if flash}}<p class="message {{flash.type}}" role="{{flash.role}}">{{flash.text}}</p>{{/if}}
+        {{{content}}}
+    </main>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

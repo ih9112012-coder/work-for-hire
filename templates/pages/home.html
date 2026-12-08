@@ -1,0 +1,45 @@
+<h1>Get small jobs done, or earn by doing them</h1>
+<p class="text-justify">Need something moved, cleaned, assembled or carried? Post it with a fair one-time price and choose a helper. Want to earn on your own schedule? Browse approved jobs and opt in to the ones you like. No professional licence is needed.</p>
+<p>
+    {{#if guest}}<a class="button" href="/register">Create a free account</a>{{/if}}
+    <a class="button outline" href="/jobs">Browse open jobs</a>
+</p>
+
+<section>
+    <h2>Work for Hire in numbers</h2>
+    <div class="card-grid">
+        <article class="card">
+            <h3>{{stats.n}}</h3>
+            <p>open jobs</p>
+        </article>
+        <article class="card">
+            <h3>{{stats.totalText}}</h3>
+            <p>total pay on offer</p>
+        </article>
+        <article class="card">
+            <h3>{{stats.avgText}}</h3>
+            <p>average pay per job</p>
+        </article>
+    </div>
+</section>
+
+<section>
+    <h2>How it works</h2>
+    <ol>
+        <li>A person who needs help posts a job with details, photos, date, time and a one-time price.</li>
+        <li>An admin checks the post and approves or rejects it.</li>
+        <li>Workers see approved jobs and opt in to the ones they like.</li>
+        <li>The poster chooses one worker. After the work is done, the poster marks the job as completed.</li>
+    </ol>
+</section>
+
+<section>
+    <h2>Latest jobs</h2>
+    {{#if latest}}
+    <div class="card-grid">
+        {{#each latest}}{{> job-card}}{{/each}}
+    </div>
+    {{else}}
+    <p class="empty">No open jobs yet.</p>
+    {{/if}}
+</section>

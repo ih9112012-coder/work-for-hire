@@ -1,0 +1,33 @@
+<h1>My applications</h1>
+<p>Earned from completed jobs: <strong>{{earnedText}}</strong>. Upcoming (assigned) jobs: <strong>{{upcomingText}}</strong>.</p>
+
+<section>
+    <h2>Jobs I opted in to</h2>
+    {{#if rows}}
+    <table>
+        <caption>My applications</caption>
+        <thead>
+            <tr>
+                <th scope="col">Job</th>
+                <th scope="col">Category</th>
+                <th scope="col">Date</th>
+                <th scope="col">Pay</th>
+                <th scope="col">My application</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each rows}}
+            <tr>
+                <td><a href="/jobs/{{id}}">{{title}}</a></td>
+                <td>{{category}}</td>
+                <td>{{work_date}}</td>
+                <td>{{amountText}}</td>
+                <td>{{app_status}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+    {{else}}
+    <p class="empty">You have not opted in to any job yet. <a href="/jobs">Browse open jobs</a>.</p>
+    {{/if}}
+</section>

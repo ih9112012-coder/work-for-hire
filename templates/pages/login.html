@@ -1,0 +1,18 @@
+<h1>Log in</h1>
+<p>Log in to post jobs, apply to jobs or review posts.</p>
+
+<form method="post" action="/login" novalidate>
+    {{{csrf}}}
+    <p>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{v.email}}" required autocomplete="username">
+    </p>
+    <p>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password"{{#if errors.password}} aria-invalid="true" aria-describedby="password-error"{{/if}}>
+        {{#if errors.password}}<small id="password-error" class="error">{{errors.password}}</small>{{/if}}
+    </p>
+    <button type="submit">Log in</button>
+</form>
+
+<p>No account yet? <a href="/register">Register</a></p>

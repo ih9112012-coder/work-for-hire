@@ -1,0 +1,9 @@
+<form method="post" action="/admin/jobs/{{id}}/decide">
+    {{{csrf}}}
+    <p>
+        <label for="note-{{id}}">Note to poster (required when rejecting)</label>
+        <input type="text" id="note-{{id}}" name="note" maxlength="200">
+    </p>
+    <button type="submit" name="decision" value="approve">Approve</button>
+    <button type="submit" name="decision" value="reject" class="danger">Reject</button>
+</form>
