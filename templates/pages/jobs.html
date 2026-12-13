@@ -3,7 +3,7 @@
 
 <section>
     <h2>Search</h2>
-    <form method="get" action="/jobs" class="filters" role="search">
+    <form method="get" action="/jobs" class="filters" role="search" data-live>
         <p>
             <label for="q">Keyword</label>
             <input type="text" id="q" name="q" value="{{f.q}}" maxlength="60">
@@ -40,12 +40,18 @@
 
 <section>
     <h2>Results</h2>
-    <p><strong>{{agg.n}}</strong> jobs found. Combined pay: <strong>{{agg.totalText}}</strong>. Average pay: <strong>{{agg.avgText}}</strong>. These numbers are the sum and average of the pay of the jobs that match your filters.</p>
-    {{#if rows}}
-    <div class="card-grid">
-        {{#each rows}}{{> job-card}}{{/each}}
+    <form method="post" action="/view" class="view-switch">
+        {{{csrf}}}
+        <input type="hidden" name="back" value="{{back}}">
+        <p>
+            Show jobs as:
+            <button type="submit" name="view" value="cards"{{#if cardView}} aria-pressed="true"{{else}} class="outline" aria-pressed="false"{{/if}}>Cards</button>
+            <button type="submit" name="view" value="table"{{#if tableView}} aria-pressed="true"{{else}} class="outline" aria-pressed="false"{{/if}}>Table</button>
+        </p>
+        <small>Your choice is saved in a cookie named listview for one year.</small>
+    </form>
+    <p id="live-status" class="live-status" role="status"></p>
+    <div id="results">
+        {{> job-results}}
     </div>
-    {{else}}
-    <p class="empty">No jobs match these filters. Try widening them.</p>
-    {{/if}}
 </section>

@@ -6,7 +6,7 @@ const path = require('path');
 const lib = require('./src/lib');
 const { open } = require('./src/db');
 const buildRoutes = require('./src/routes');
-const { esc, renderPage } = require('./src/render');
+const { esc, renderPage, renderFragment } = require('./src/render');
 
 const PORT = Number(process.env.PORT) || 3000;
 const db = open(process.env.DB_FILE || undefined);
@@ -39,13 +39,17 @@ const server = http.createServer(async (req, res) => {
     // session
     const cookies = lib.parseCookies(req.headers.cookie);
     let session = lib.getSession(cookies.sid), extraCookies = [];
-    const setSession = s => { session = s; extraCookies = extraCookies.filter(x => !x.startsWith('sid=')); extraCookies.push(`sid=${s.sid}; HttpOnly; SameSite=Lax; Path=/; Max-Age=7200`); };
+    const secure = (req.socket.encrypted || req.headers['x-forwarded-proto'] === 'https') ? '; Secure' : '';   // Secure flag only where HTTPS is used
+    const setSession = s => { session = s; extraCookies = extraCookies.filter(x => !x.startsWith('sid=')); extraCookies.push(`sid=${s.sid}; HttpOnly; SameSite=Lax; Path=/; Max-Age=7200${secure}`); };
     if (!session) setSession(lib.newSession());
     const ctx = {
       req, res, db, path: p, query: url.searchParams, body: {}, files: [], params: {},
       get session() { return session; },
       user: session.userId ? db.prepare('SELECT id,name,email,role FROM users WHERE id=?').get(session.userId) : null,
       flash: session.flash, setSession,
+      listView: cookies.listview === 'table' ? 'table' : 'cards',   // preference cookie: how job lists are shown
+      setListView: v => extraCookies.push(`listview=${v === 'table' ? 'table' : 'cards'}; SameSite=Lax; Path=/; Max-Age=31536000${secure}`),   // non-sensitive, 1 year
+      fragment(tpl, data) { this.send(200, renderFragment(tpl, data)); },
       view(status, tpl, title, data) { this.send(status, renderPage(this, tpl, title, data)); },
       csrf: () => `<input type="hidden" name="_csrf" value="${esc(session.csrf)}">`,
       send(status, html) { session.flash = null; res.writeHead(status, { ...HEADERS, 'Content-Type': 'text/html; charset=utf-8', 'Set-Cookie': extraCookies, 'Cache-Control': 'no-store' }); res.end(html); },

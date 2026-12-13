@@ -24,10 +24,18 @@ body {
     background-color: var(--light);
 }
 
-header {
+header, footer {
     background-color: var(--dark);
     color: white;
     padding: 20px;
+}
+
+footer a {
+    color: white;
+}
+
+footer p {
+    margin: 4px 0;
 }
 
 .site-name {
@@ -156,6 +164,10 @@ img {
     width: 100%;
     height: 200px;
     object-fit: cover;
+}
+
+.table-scroll {
+    overflow-x: auto;
 }
 
 table {
@@ -312,6 +324,28 @@ form.filters {
     width: 12em;
 }
 
+.view-switch {
+    max-width: none;
+    margin: 0 0 12px;
+}
+
+.view-switch p {
+    margin: 0;
+}
+
+button[aria-pressed="true"] {
+    background-color: var(--dark);
+    border-color: var(--dark);
+}
+
+.live-status {
+    min-height: 1.6em;
+}
+
+[aria-busy="true"] {
+    opacity: 0.6;
+}
+
 .skip {
     position: absolute;
     left: -999px;
@@ -337,7 +371,7 @@ form.filters {
 }
 
 @media print {
-    header, .no-print {
+    header, footer, .no-print {
         display: none;
     }
 

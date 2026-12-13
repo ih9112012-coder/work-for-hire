@@ -99,4 +99,7 @@ function renderPage(ctx, tpl, title, data = {}) {
   return render('layout', { title, description: DESCRIPTIONS[tpl] || DESCRIPTIONS.home, nav, user: u, csrf, flash, content });
 }
 
-module.exports = { esc, money, STATUS, render, renderPage };
+// Only the results block, without header/footer (used by the live search request)
+function renderFragment(tpl, data = {}) { return render('partials/' + tpl, data); }
+
+module.exports = { esc, money, STATUS, render, renderPage, renderFragment };

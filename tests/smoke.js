@@ -28,7 +28,7 @@ server.listen(0, '127.0.0.1', async () => {
     const anon = new Client(base);
     ok((await anon.req('GET', '/')).status === 200, 'home page loads');
     const home = (await anon.req('GET', '/')).text;
-    ok(home.includes('Work for Hire') && !home.includes('<footer'), 'site is named Work for Hire and has no footer');
+    ok(home.includes('Work for Hire') && home.includes('<footer') && home.includes('Ultimate Duo') && home.includes('2026'), 'site is named Work for Hire and footer shows team name and year');
     ok(home.includes('No open jobs yet') && (await anon.req('GET', '/jobs')).text.includes('No jobs match'), 'fresh database has no premade jobs');
     ok((await anon.req('GET', '/admin')).status === 303, 'anonymous user redirected from /admin');
     ok((await anon.req('POST', '/login', { email: 'a@b.c', password: 'x' })).status === 403, 'POST without CSRF token rejected');
@@ -118,6 +118,18 @@ server.listen(0, '127.0.0.1', async () => {
     const lo = await reg.csrf('/jobs'); await reg.req('POST', '/logout', { _csrf: lo });
     ok((await reg.req('GET', '/my')).status === 303, 'after logout protected page redirects');
     ok(!(await anon.req('GET', '/')).text.includes('theme'), 'no theme switch in the menu');
+
+    // Preference cookie, table view and live search fragment
+    const pv = new Client(base);
+    const pt = await pv.csrf('/jobs');
+    ok((await pv.req('POST', '/view', { view: 'table' })).status === 403, 'POST /view without CSRF rejected');
+    const pr = await pv.req('POST', '/view', { _csrf: pt, view: 'table', back: '/jobs?q=a' });
+    ok(pr.status === 303 && pr.loc === '/jobs?q=a' && pv.cookies.listview === 'table', 'view choice sets listview cookie and redirects back');
+    ok((await pv.req('GET', '/jobs')).text.includes('value="table" aria-pressed="true"'), 'table view is selected when cookie is table');
+    await pv.req('POST', '/view', { _csrf: pt, view: 'evil', back: 'http://evil.example/' });
+    ok(pv.cookies.listview === 'cards', 'invalid view value falls back to cards');
+    const frag = await anon.req('GET', "/jobs?q=%27%3B+DROP+TABLE+jobs%3B--&partial=1");
+    ok(frag.status === 200 && !frag.text.includes('<html') && !frag.text.includes('<footer') && frag.text.includes('jobs found'), 'live search fragment has no page layout and survives SQL-like input');
   } catch (e) { console.error(e); fail++; }
   console.log(`\n${pass} passed, ${fail} failed`);
   server.close(); fs.rmSync(process.env.DB_FILE, { force: true });

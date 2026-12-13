@@ -88,7 +88,16 @@ module.exports = function routes(db) {
     const W = ' WHERE ' + where.join(' AND ');
     const rows = db.prepare(CARD_SQL + W + ' ORDER BY j.work_date, j.id').all(...args).map(dj);
     const a = db.prepare('SELECT COUNT(*) AS n, COALESCE(SUM(amount),0) AS total, COALESCE(AVG(amount),0) AS avg FROM jobs j' + W).get(...args);
-    c.view(200, 'jobs', 'Find work', { f, categories: categories(f.cat), rows, agg: { n: a.n, totalText: money(a.total), avgText: money(Math.round(a.avg * 100) / 100) } });
+    const data = { f, categories: categories(f.cat), rows, agg: { n: a.n, totalText: money(a.total), avgText: money(Math.round(a.avg * 100) / 100) },
+      tableView: c.listView === 'table', cardView: c.listView !== 'table', back: /^\/jobs(\?[\w=&%+.:-]*)?$/.test(c.req.url) ? c.req.url : '/jobs' };
+    if (q.get('partial') === '1') return c.fragment('job-results', data);     // live search: only the results block
+    c.view(200, 'jobs', 'Find work', data);
+  });
+  // Saves the list-view preference in a cookie (POST + CSRF, then redirect back to the list)
+  add('POST', '/view', anyone, c => {
+    c.setListView(c.body.view === 'table' ? 'table' : 'cards');
+    const back = c.body.back || '';
+    c.redirect(/^\/jobs(\?[\w=&%+.:-]*)?$/.test(back) ? back : '/jobs');
   });
 
   // ======================= AUTH =======================

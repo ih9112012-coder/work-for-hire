@@ -1,0 +1,36 @@
+<p><strong>{{agg.n}}</strong> jobs found. Combined pay: <strong>{{agg.totalText}}</strong>. Average pay: <strong>{{agg.avgText}}</strong>. These numbers are the sum and average of the pay of the jobs that match your filters.</p>
+{{#if rows}}
+{{#if cardView}}
+<div class="card-grid">
+    {{#each rows}}{{> job-card}}{{/each}}
+</div>
+{{else}}
+<div class="table-scroll">
+    <table>
+        <caption>Open jobs that match the filters</caption>
+        <thead>
+            <tr>
+                <th scope="col">Job</th>
+                <th scope="col">Category</th>
+                <th scope="col">When</th>
+                <th scope="col">Pay</th>
+                <th scope="col">Applicants</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each rows}}
+            <tr>
+                <td><a href="/jobs/{{id}}">{{title}}</a></td>
+                <td>{{category}}</td>
+                <td>{{work_date}} {{work_time}}</td>
+                <td>{{amountText}}</td>
+                <td>{{applicants}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>
+{{/if}}
+{{else}}
+<p class="empty">No jobs match these filters. Try widening them.</p>
+{{/if}}
