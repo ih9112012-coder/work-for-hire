@@ -1,7 +1,8 @@
 :root {
     --dark: #26363d;
     --teal: #086e70;
-    --light: #eef4f5;
+    --light: #e3f1f2;
+    --accent: #e8a33d;
     --line: #c7d7da;
     --text: #243339;
     --box: #ffffff;
@@ -28,6 +29,15 @@ header, footer {
     background-color: var(--dark);
     color: white;
     padding: 20px;
+}
+
+header {
+    background-color: var(--teal);
+    border-bottom: 4px solid var(--accent);
+}
+
+footer {
+    border-top: 4px solid var(--accent);
 }
 
 footer a {
@@ -64,7 +74,8 @@ nav a, nav button {
 
 nav a:hover, nav a[aria-current="page"], nav button:hover {
     color: #26363d;
-    background-color: #d7edef;
+    background-color: var(--accent);
+    border-color: var(--accent);
 }
 
 nav form {
@@ -96,7 +107,7 @@ h1 {
 }
 
 h2 {
-    border-bottom: 2px solid var(--line);
+    border-bottom: 2px solid var(--teal);
     padding-bottom: 5px;
 }
 
@@ -139,6 +150,14 @@ li {
     border: 1px solid var(--line);
     border-radius: 6px;
     background-color: var(--card);
+}
+
+figure {
+    margin: 0;
+}
+
+.card {
+    border-top: 4px solid var(--teal);
 }
 
 .card h3 {
@@ -188,7 +207,8 @@ th, td {
 }
 
 th {
-    background-color: var(--soft);
+    background-color: var(--teal);
+    color: white;
 }
 
 form {
