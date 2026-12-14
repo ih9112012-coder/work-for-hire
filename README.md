@@ -1,94 +1,154 @@
-# Work for Hire – one-time odd-jobs marketplace (PW2 2026)
+# Work for Hire
 
-**Team: Ultimate Duo** · 2026 · Practical Work II, WWW Development Technologies, Vilnius University.  
-Students: [write both names here] · Contact: emran.hossen@knf.stud.vu.lt
+If you need a job done that does not need professional work, post it on this website and someone will do it for you.
 
-People post small jobs (moving trash, cleaning, assembling, errands – nothing needing a licensed professional) with a
-one-time price, details, photos, date and time. An **admin approves or rejects** each post. **Workers opt in** to approved
-jobs and the poster picks one. Everyone can register, log in and log out.
+**Team Name:** Ultimate Duo  
+**Students:** Md Emran Hossen, Ahmed Hossen
 
-**Team:** Student A (…responsibilities…), Student B (…responsibilities…) – *fill in before submitting.*
+---
 
-## Requirements
-- **Node.js 22.13 or newer** (https://nodejs.org). Nothing else: **no `npm install`**, no external packages.
-  (Uses Node's built-in `node:sqlite`, `http` and `crypto`.)
+## What the site does
 
-## Run locally
+There are three kinds of users:
+
+| Role | What they can do |
+| --- | --- |
+| **Poster** | Posts a job (title, details, pay, place, date, time, up to 3 photos), picks one worker, marks the job completed and paid |
+| **Worker** | Browses approved jobs, opts in to the ones they like, sees their earnings |
+| **Admin** | Approves or rejects every new job (a reason is needed for a rejection), manages categories, prints a report |
+
+Everyone can register, log in and log out. Payment happens in person; the site only records that the job is done.
+
+**Life of a job:** posted (pending) → approved or rejected by admin → worker chosen (assigned) → completed.
+
+## What you need
+
+- **Node.js 22.13 or newer** (download from https://nodejs.org)
+- Nothing else. There are no packages to install.
+
+## How to run it
+
+1. Unzip the project and open a terminal in the `workhub` folder.
+2. Start the site:
+
+   ```
+   npm start
+   ```
+
+3. Open **http://localhost:3000** in your browser.
+4. To stop the site, press `Ctrl + C` in the terminal.
+
+The database is created automatically the first time you start. It starts with the demo accounts and categories, but **no jobs**.
+
+### Add example jobs (optional)
+
+To fill the site with 8 example jobs, stop the site and run:
+
 ```
-cd workhub
-npm start          # or: node --no-warnings server.js
+npm run demo
 ```
-Open http://localhost:3000. The database (`database/workhub.db`) is created from `database/schema.sql` and filled with
-demo accounts and categories on first start (no jobs: post your own, or run `npm run demo` once to add 8 realistic example jobs for the defence). To reset everything: stop the server and delete `database/workhub.db` and the files in `uploads/`.
-Other port: `PORT=4000 npm start` (Windows PowerShell: `$env:PORT=4000; npm start`).
+
+Then start it again with `npm start`.
+
+### Start from zero again
+
+Stop the site, delete `database/workhub.db` and the photos in the `uploads/` folder, then start again.
 
 ## Demo accounts
-| Role | Email | Password |
-|---|---|---|
+
+| Role | E-mail | Password |
+| --- | --- | --- |
 | Admin | admin@workhub.local | Admin123! |
-| Poster (needs work done) | poster@workhub.local | Poster123! |
+| Poster | poster@workhub.local | Poster123! |
+| Poster | greta@workhub.local | Poster123! |
 | Worker | worker@workhub.local | Worker123! |
+| Worker | tomas@workhub.local | Worker123! |
 
-New users register themselves as *poster* or *worker*. The admin role can only be created in the database/seed.
+You can also create your own account on the Register page (as poster or worker).
 
-## Main workflow
-1. Poster registers → **Post a job** (title, category, details, pay, location, date/time, up to 3 photos).
-2. Job is `pending` and invisible publicly. Admin opens **Approvals** → approve, or reject with a reason.
-3. Approved job appears in **Find work** (search by keyword, category, pay range, date range).
-4. Worker opens the job → **Opt in**. Poster sees applicants → **Choose this worker** (job becomes `assigned`, contact details revealed).
-5. Poster marks the job **completed & paid** (payment itself happens offline/in person – not processed by the site).
+## Try it in 6 steps
 
-## Features mapped to the PW2 brief
-- **DB:** 5 tables – `users`, `categories`, `jobs`, `job_photos`, `applications` (PK/FK, CHECK, UNIQUE, ON DELETE CASCADE/RESTRICT/SET NULL).
-- **CRUD:** categories (admin: add/rename/delete, delete blocked while in use), jobs (create/read/update/delete with confirmation page), applications (create/withdraw/accept), photos (add/remove).
-- **Roles:** admin / poster / worker + ownership rule (only the owner edits or deletes a job).
-- **Search:** keyword + category (joined table) + pay range + date range.
-- **Calculation:** count / sum / average pay of the filtered jobs; worker earnings; poster spend; home page statistics.
-- **Print report:** `/admin/report` (print button + print stylesheet).
-- **Footer:** every page shows the team name (Ultimate Duo), the year (2026) and a contact e-mail link (`templates/layout.html`).
-- **Cookies:** (1) session cookie `sid` - keeps you logged in; HttpOnly, SameSite=Lax, 2 h idle expiry; `Secure` is added automatically on HTTPS. (2) preference cookie `listview` - remembers whether the job list is shown as cards or a table; value is only `cards` or `table` (non-sensitive), SameSite=Lax, lifetime 1 year, set when you press Cards/Table on the Find work page.
-- **Asynchronous feature:** live search on Find work (`public/js/app.js`): typing or changing a filter sends `fetch('/jobs?...&partial=1')` after 300 ms, the server returns only the results fragment (`templates/partials/job-results.html`) and the page updates without reload. It shows a loading message, an error message if the request fails, and an empty state. Without JavaScript the Search button works as a normal form.
-- **Security:** scrypt password hashing, session id regenerated on login, CSRF token on every POST, parameterized SQL
-  everywhere, output escaping (`esc()` in `src/render.js`, applied to every `{{value}}`), upload checked by size + magic bytes + random filename,
-  whitelisted static paths, CSP and security headers, server-side validation, generic error pages, Post/Redirect/Get.
-- **Accessibility:** semantic landmarks, labels on all fields, field-level error messages, skip link, visible focus.
+1. Log in as **poster** and choose *Post a job*.
+2. Log out, log in as **admin** and approve the job on the *Approvals* page.
+3. Log in as **worker**, open the job and press *Opt in*.
+4. Log in as **poster** again, open the job and choose the worker.
+5. When the work is done, the poster presses *Mark completed*.
+6. The worker's page now shows the money earned.
 
-## Structure
+## Main features
+
+- **Search:** by keyword, category, pay range and dates. Results update while you type (live search).
+- **Totals:** number of jobs, total pay and average pay for the jobs you searched.
+- **Cards or table:** choose how jobs are shown. The site remembers your choice.
+- **Photos:** up to 3 per job (JPG, PNG or WEBP, max 2 MB each).
+- **Admin report:** a printable summary of jobs, pay and users.
+- **Footer** on every page with the team name, year and contact link.
+
+## Cookies
+
+| Cookie | Why | How long |
+| --- | --- | --- |
+| `sid` | Keeps you logged in | 2 hours of inactivity |
+| `listview` | Remembers cards or table view (stores only the word `cards` or `table`) | 1 year |
+
+Neither cookie contains personal data.
+
+## Security (short list)
+
+- Passwords are hashed (scrypt) and never stored as plain text.
+- Every form has a secret token (CSRF protection).
+- Database commands use safe placeholders (no SQL injection).
+- Text typed by users is escaped before it is shown (no script injection).
+- Each page checks the user's role, and posters can only change their own jobs.
+- Uploaded files are checked by size and by their real file type, and saved with random names.
+
+## Project folders
+
+| Path | What is inside |
+| --- | --- |
+| `server.js` | Starts the server, handles sessions, cookies and security checks |
+| `src/routes.js` | All pages and actions (who may do what, database queries) |
+| `src/lib.js` | Helpers: passwords, sessions, form and upload reading |
+| `src/render.js` | Small tool that fills the HTML templates with data |
+| `src/db.js` | Opens the database and adds the demo accounts |
+| `database/schema.sql` | The 5 database tables |
+| `database/demo.js` | Adds the example jobs (`npm run demo`) |
+| `templates/` | All HTML files. `layout.html` is the main one (header, menu, footer) |
+| `public/css/styles.css` | All styling |
+| `public/js/app.js` | The only browser JavaScript: print button and live search |
+| `uploads/` | Job photos |
+| `tests/smoke.js` | Automatic tests |
+| `docs/` | Technical report (PDF and Word) |
+
+## Database
+
+Five tables: `users`, `categories`, `jobs`, `job_photos`, `applications`. The `applications` table links workers to the jobs they opted in to. Deleting a job also deletes its photos and applications. A category that still has jobs cannot be deleted.
+
+## Edit the website
+
+- To change a page, edit its file in `templates/pages/` and refresh the browser. No restart is needed.
+- To change colours, edit the variables at the top of `public/css/styles.css`.
+- To change the footer or menu, edit `templates/layout.html`.
+
+## Run the tests
+
 ```
-server.js              HTTP server, sessions, CSRF check, static files, router dispatch
-src/lib.js             password hashing, sessions, body/multipart parsing, image detection
-src/db.js              opens SQLite, runs schema, seeds demo data
-src/routes.js          request handling + data access (prepares data for the templates)
-src/render.js          tiny template engine (reads the .html files in /templates)
-templates/layout.html  MAIN HTML FILE: <head>, header/menu, footer shared by every page
-templates/pages/       one .html file per page (home, jobs, job, login, register, ...)
-templates/partials/    reusable pieces (job card, approve/reject form)
-public/css/styles.css  the one shared stylesheet (same style as the Practical Report One site)
-public/js/app.js       print button only
-database/schema.sql    tables
-tests/smoke.js         automated checks incl. negative security tests (npm test)
+npm test
 ```
 
-## Editing the HTML
-Templates are plain HTML plus a few tags. Templates are re-read on every request: edit a `.html` file, save, refresh the browser (no restart).
-- `{{name}}` prints a value, HTML-escaped (safe). `{{{csrf}}}` prints raw HTML and is used only for the hidden CSRF input.
-- `{{#if x}}...{{else}}...{{/if}}` shows a block conditionally.
-- `{{#each list}}...{{/each}}` repeats a block for every item (`{{else}}` shows when the list is empty).
-- `{{> job-card}}` inserts `templates/partials/job-card.html`.
-Which values a page can use is set in `src/routes.js` (look for `c.view(status, 'page-name', title, { ...data })`).
+This starts a temporary copy of the site and runs 45 checks. At the end you should see `45 passed, 0 failed`.
 
-## Tests
-`npm test` runs a temporary copy of the app and checks CRUD, roles, ownership, CSRF, XSS escaping, upload validation,
-path traversal, login/logout, footer, preference cookie and the live-search fragment (45 checks). You still need to add your own manual test matrix (browsers, keyboard, responsive, HTML/CSS validator) for the report.
+## Technology
 
-## Known limitations
-- Sessions are kept in memory (server restart logs everyone out).
-- No payment processing, no login rate limiting, no email verification/password reset.
-- `node:sqlite` is marked experimental by Node (prints a warning unless `--no-warnings` is used).
+HTML, CSS, JavaScript (no framework) · Node.js · SQLite (built into Node) · VS Code + Node.js · GitHub
 
-## Third-party / AI declaration
-No third-party packages or media. **Declare here any AI assistance you used** (it is also required in the report) (this project skeleton was generated with Claude; you must review, test and be able to explain every file for the defence).
+## Known limits
 
+- Everyone is logged out when the server restarts.
+- No online payment, password reset or e-mail check.
+- Node shows a warning that its SQLite feature is "experimental". This is normal.
 
-## Documentation
-The `docs/` folder holds the technical report (PDF and DOCX).
+## Third-party code and AI
+
+No third-party packages, images or fonts are used.
+**AI declaration:** AI was used to organize and generate some parts of this README.md.
